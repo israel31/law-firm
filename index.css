@@ -1,0 +1,985 @@
+/*
+ * ===========================================
+ * TABLE OF CONTENTS
+ * ===========================================
+ * 1. Global Styles & Variables
+ * 2. Utility Classes
+ * 3. Header & Navigation
+ * 4. Hero Section
+ * 5. General Section Styling
+ * 6. About Section
+ * 7. Services Section
+ * 8. Portfolio Section
+ * 9. Contact Section
+ * 10. Footer
+ * 11. Responsive Media Queries
+ * ===========================================
+ */
+
+/* 1. Global Styles & Variables
+ * =========================================== */
+:root {
+    /* Colors inspired by the image */
+    --primary-color: #6a4c4c; /* Darker warm brown, for emphasis */
+    --primary-light: #9d8c8c; /* Lighter warm brown */
+    --accent-blue: #708090; /* Muted blue-gray, for subtle highlights */
+    --text-dark: #333333; /* Dark charcoal */
+    --text-light: #666666; /* Medium gray */
+    --bg-cream: #fbf8f2; /* Soft cream background */
+    --bg-white: #ffffff;
+    --border-color: #e0e0e0;
+    --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-medium: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+    /* Fonts inspired by the image */
+    --font-heading: 'Playfair Display', serif; /* Elegant serif for titles */
+    --font-body: 'Inter', sans-serif; /* Clean sans-serif for body text */
+}
+
+/* Fallback fonts if custom fonts don't load */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 100%; /* 16px base */
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--bg-cream);
+    overflow-x: hidden; /* Prevent horizontal scroll from background elements */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-light);
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    margin-bottom: 0.8em;
+    color: var(--text-dark);
+}
+
+h1 { font-size: 2.8rem; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.4rem; }
+
+p {
+    margin-bottom: 1em;
+    color: var(--text-light);
+}
+
+/* 2. Utility Classes
+ * =========================================== */
+.container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    border-radius: 5px; /* Slightly softer corners */
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--bg-white);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+    color: var(--bg-white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+/* 3. Header & Navigation
+ * =========================================== */
+.site-header {
+    background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white */
+    box-shadow: var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0.5rem 0;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px; /* Taller header */
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.nav-desktop ul {
+    display: flex;
+    align-items: center;
+}
+
+.nav-desktop li {
+    margin-left: 2.5rem;
+}
+
+.nav-desktop a {
+    color: var(--text-light);
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+}
+
+.nav-desktop a:hover {
+    color: var(--primary-color);
+}
+
+/* Underline effect for nav links */
+.nav-desktop a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease-out;
+}
+
+.nav-desktop a:hover::after {
+    width: 100%;
+}
+
+.nav-desktop .btn {
+    margin-left: 2.5rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 20px; /* Pill-shaped button */
+}
+
+
+/* Mobile Nav Toggle */
+.nav-toggle {
+    display: none; /* Hidden on desktop */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    position: relative;
+    z-index: 101; /* Ensure it's above other mobile elements */
+}
+
+.nav-toggle .bar {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: var(--text-dark);
+    margin: 6px 0;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Hamburger-to-X animation */
+.nav-toggle.active .bar:nth-child(1) { transform: rotate(-45deg) translate(-6px, 6px); }
+.nav-toggle.active .bar:nth-child(2) { opacity: 0; }
+.nav-toggle.active .bar:nth-child(3) { transform: rotate(45deg) translate(-6px, -6px); }
+
+/* Mobile Nav Menu */
+.nav-mobile {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 80px; /* Below header */
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-white);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    animation: slideDown 0.3s ease-out forwards;
+}
+
+.nav-mobile.active {
+    display: block; /* Shown by JS */
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.nav-mobile ul {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0;
+}
+
+.nav-mobile a {
+    display: block;
+    padding: 0.8rem 1.5rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.nav-mobile a:last-child {
+    border-bottom: none;
+}
+
+.nav-mobile a:hover {
+    background-color: var(--bg-cream);
+    color: var(--primary-color);
+}
+
+/* 4. Hero Section
+ * =========================================== */
+.hero {
+    background-color: var(--bg-cream);
+    padding: 6rem 0; /* More vertical padding */
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden; /* For background textures */
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -5%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    /* You would replace this with a real subtle texture image */
+    background: url('https://placehold.co/1920x1080/fbf8f2/fbf8f2?text=') no-repeat center center/cover;
+    opacity: 0.05;
+    z-index: 0;
+    transform: rotate(2deg); /* Subtle tilt */
+}
+
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem; /* More gap */
+    position: relative; /* Ensure content is above pseudo-elements */
+    z-index: 1;
+}
+
+.hero-text {
+    flex: 1;
+    text-align: left; /* Keep text left-aligned */
+}
+
+.hero-text .subtitle {
+    font-weight: 600;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.hero-text h1 {
+    font-size: 3.8rem; /* Larger hero title */
+    color: var(--primary-color); /* Title color from image */
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+.hero-text p {
+    font-size: 1.15rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    max-width: 550px;
+    color: var(--text-dark); /* Darker text for readability */
+}
+
+.hero-text .btn-primary {
+    border-radius: 25px; /* Pill-shaped button */
+    padding: 1rem 2.2rem;
+    font-size: 1rem;
+}
+
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    max-width: 450px;
+    width: 100%;
+    border-radius: 8px; /* Slightly rounded corners */
+    box-shadow: var(--shadow-medium);
+    border: 5px solid var(--bg-white); /* White border around image */
+}
+
+/* 5. General Section Styling
+ * =========================================== */
+section {
+    padding: 6rem 0; /* More consistent vertical padding */
+    position: relative;
+    overflow: hidden;
+}
+
+section:nth-child(even) {
+    background-color: var(--bg-cream); /* Cream for alternate sections */
+}
+
+section:nth-child(odd) {
+    background-color: var(--bg-white); /* White for other sections */
+}
+
+/* Background elements for sections (like the image) */
+.services::before, .portfolio::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -5%;
+    width: 110%;
+    height: 120%;
+    /* You would replace this with a real subtle texture image */
+    background: url('https://placehold.co/1920x1080/fbf8f2/fbf8f2?text=') no-repeat center center/cover;
+    opacity: 0.04;
+    z-index: 0;
+    transform: rotate(-1deg);
+}
+/* More specific adjustments for the image-like sections */
+.services {
+    background-color: #fbf8f2; /* A more pronounced cream background */
+}
+.services h2 {
+    color: var(--primary-color); /* Heading color from image */
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+.services h2::after {
+    display: none; /* No explicit underline for these section titles */
+}
+.services p.section-subheading { /* Adding a class for a subheading if needed */
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 3rem;
+}
+
+
+section h2 {
+    text-align: center;
+    color: var(--primary-color); /* Headings use primary color */
+    font-family: var(--font-heading);
+    margin-bottom: 1.5rem;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Subtitle for sections like in the image */
+section h2 + p {
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-top: -1rem; /* Bring closer to heading */
+    margin-bottom: 4rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Hide default underline */
+section h2::after {
+    display: none;
+}
+/* 6. About Section
+ * =========================================== */
+.about {
+    background-color: var(--bg-white);
+    padding: 6rem 0;
+}
+
+.about-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    gap: 3rem;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Style to match the 'Hey! I'm Alaina...' card from the image */
+.about-content .about-text-card {
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow-light);
+    text-align: left;
+    flex: 1;
+    min-width: 300px; /* Ensure it doesn't get too small */
+    position: relative;
+    overflow: hidden;
+}
+
+.about-content .about-text-card h3 {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    font-family: var(--font-heading);
+}
+
+.about-content .about-text-card h3 span {
+    color: var(--text-dark);
+}
+
+.about-content .about-text-card p {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1em;
+}
+
+.about-content .about-text-card p strong {
+    color: var(--primary-color);
+}
+
+/* Image for the about section */
+.about-content .about-image {
+    flex: 1;
+    min-width: 300px; /* Ensure it doesn't get too small */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-content .about-image img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 8px; /* Soft corners */
+    box-shadow: var(--shadow-medium);
+    border: 5px solid var(--bg-white);
+}
+
+/* Adding the subtle shapes for the about card */
+.about-content .about-text-card::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0.2;
+    transform: rotate(20deg);
+}
+.about-content .about-text-card::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 8px;
+    background-color: var(--accent-blue);
+    opacity: 0.3;
+    border-radius: 5px;
+    transform: rotate(-10deg);
+}
+
+/* 7. Services Section
+ * =========================================== */
+.services {
+    background-color: var(--bg-cream); /* Match the image's background */
+    padding: 6rem 0;
+    position: relative;
+}
+
+/* Specific background styling for services section to match image */
+.services::before {
+    /* You would replace this with a real subtle texture image */
+    background: url('[https://placehold.co/1920x1080/fbf8f2/fbf8f2?text=](https://placehold.co/1920x1080/fbf8f2/fbf8f2?text=)') no-repeat center center/cover;
+    opacity: 0.08;
+    transform: rotate(3deg);
+    top: -5%;
+    left: -5%;
+    width: 110%;
+    height: 110%;
+}
+
+.service-grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+}
+
+.service-card {
+    background-color: var(--bg-white);
+    padding: 2.5rem 2rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.service-card:hover {
+    transform: translateY(-8px); /* More pronounced lift on hover */
+    box-shadow: var(--shadow-medium);
+}
+
+.service-card h3 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    font-size: 1.5rem;
+}
+
+.service-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-light);
+}
+
+/* Placeholder for small icons/images in service cards */
+.service-card::before {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 50px;
+    background-color: var(--accent-blue); /* Placeholder icon background */
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    opacity: 0.15;
+}
+
+/* 8. Portfolio Section
+ * =========================================== */
+.portfolio {
+    background-color: var(--bg-white);
+    padding: 6rem 0;
+    position: relative;
+}
+
+/* Specific background styling for portfolio section to match image */
+.portfolio::before {
+    /* You would replace this with a real subtle texture image */
+    background: url('[https://placehold.co/1920x1080/fbf8f2/fbf8f2?text=](https://placehold.co/1920x1080/fbf8f2/fbf8f2?text=)') no-repeat center center/cover;
+    opacity: 0.06;
+    transform: rotate(1deg);
+    bottom: -10%;
+    right: -10%;
+    width: 120%;
+    height: 120%;
+    top: auto; /* Override general section before */
+    left: auto;
+}
+
+.portfolio-grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.portfolio-item {
+    background-color: var(--bg-white);
+    border-radius: 10px;
+    box-shadow: var(--shadow-light);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.portfolio-item:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-medium);
+}
+
+.portfolio-item img {
+    width: 100%;
+    aspect-ratio: 4 / 3; /* More horizontal images */
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.05);
+}
+
+.portfolio-info {
+    padding: 1.5rem;
+    text-align: left;
+}
+
+.portfolio-info .category {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.portfolio-info h3 {
+    font-family: var(--font-heading);
+    color: var(--text-dark);
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.4rem;
+}
+
+.portfolio-info p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-light);
+}
+
+/* 9. Contact Section
+ * =========================================== */
+.contact {
+    background-color: var(--bg-cream);
+    padding: 6rem 0;
+    text-align: center;
+}
+
+.contact h2 {
+    color: var(--primary-color);
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+.contact h2 + p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    max-width: 700px;
+    margin-bottom: 3rem;
+}
+
+.contact-content {
+    display: flex;
+    flex-direction: column; /* Stack on mobile */
+    gap: 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--bg-white);
+    padding: 3rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow-medium);
+    border: 1px solid var(--border-color);
+}
+
+.contact-content form {
+    width: 100%;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: #fcfcfc;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(106, 76, 76, 0.1); /* Subtle focus ring */
+    background-color: var(--bg-white);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.contact-form .btn-primary {
+    width: auto; /* Adjust for form context */
+    display: block; /* Full width button in form */
+    margin: 0 auto; /* Center button in form */
+    border-radius: 25px; /* Pill-shaped button */
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+}
+
+.contact-info {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 2rem;
+}
+
+.contact-info h3 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.contact-info p {
+    font-size: 1.05rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-dark);
+}
+
+.contact-info a {
+    font-weight: 500;
+}
+
+/* 10. Footer
+ * =========================================== */
+footer {
+    background-color: var(--primary-color); /* Darker brown footer */
+    color: #fbf8f2; /* Cream text */
+    text-align: center;
+    padding: 2.5rem 0;
+}
+
+footer p {
+    color: #fbf8f2;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* 11. Responsive Media Queries
+ * =========================================== */
+
+/* Tablet & Smaller Desktops */
+@media (min-width: 768px) {
+    h1 { font-size: 3.2rem; }
+    h2 { font-size: 2.5rem; }
+
+    .hero-text h1 {
+        font-size: 4rem; /* Even larger on tablet */
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .contact-content {
+        flex-direction: row; /* Side-by-side on tablet+ */
+        align-items: flex-start;
+    }
+    .contact-content form {
+        flex: 2; /* Form takes more space */
+    }
+    .contact-info {
+        flex: 1; /* Info takes less space */
+        text-align: left;
+        padding-top: 0;
+        border-top: none;
+        border-left: 1px solid var(--border-color); /* Vertical separator */
+        padding-left: 2rem;
+        margin-top: 0;
+    }
+}
+
+/* Larger Desktops */
+@media (min-width: 1024px) {
+    .nav-toggle {
+        display: none;
+    }
+    .nav-desktop {
+        display: block;
+    }
+    .nav-mobile {
+        display: none !important;
+    }
+
+    .hero-content {
+        flex-direction: row;
+        text-align: left;
+    }
+    .hero-text {
+        padding-right: 2rem;
+    }
+
+    .hero-image img {
+        max-width: 500px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .portfolio-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .about-content {
+        flex-wrap: nowrap; /* No wrapping on large screens */
+        text-align: left;
+    }
+    .about-content .about-text-card {
+        padding: 3.5rem;
+    }
+}
+
+/* Mobile-specific adjustments (under 768px) */
+@media (max-width: 767px) {
+    .nav-desktop {
+        display: none;
+    }
+    .nav-toggle {
+        display: block;
+    }
+    
+    .site-header .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .hero {
+        padding: 4rem 0;
+        min-height: auto;
+    }
+
+    .hero-content {
+        flex-direction: column-reverse; /* Image on top */
+        text-align: center;
+        gap: 2.5rem;
+    }
+    
+    .hero-text h1 {
+        font-size: 3rem;
+    }
+    .hero-text p {
+        font-size: 1rem;
+    }
+    .hero-text .btn-primary {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .hero-image img {
+        max-width: 280px;
+    }
+
+    section {
+        padding: 4rem 0;
+    }
+    
+    section h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+    section h2 + p {
+        font-size: 1rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .about-content {
+        gap: 2.5rem;
+        flex-direction: column; /* Stack on mobile */
+    }
+    .about-content .about-text-card,
+    .about-content .about-image {
+        min-width: unset; /* Remove min-width for mobile */
+        width: 100%;
+    }
+    .about-content .about-text-card {
+        padding: 2rem;
+    }
+    .about-content .about-text-card h3 {
+        font-size: 1.4rem;
+    }
+    .about-content .about-image img {
+        max-width: 300px;
+    }
+
+    .service-card, .portfolio-item {
+        padding: 2rem;
+    }
+    .service-card h3, .portfolio-info h3 {
+        font-size: 1.3rem;
+    }
+    .service-card p, .portfolio-info p {
+        font-size: 0.9rem;
+    }
+
+    .contact-content {
+        padding: 2.5rem;
+        gap: 2rem;
+    }
+    .contact-info {
+        padding-top: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    .contact-info h3 {
+        font-size: 1.4rem;
+    }
+
+    .contact-form .btn-primary {
+        width: 100%;
+        padding: 0.9rem 1.5rem;
+        font-size: 0.95rem;
+    }
+}
+

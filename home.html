@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edo Legal Chambers - Benin City Law Firm</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">EDO LEGAL CHAMBERS</a>
+            </div>
+            
+            <!-- This is the navigation for desktops -->
+            <nav class="nav-desktop">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="practice-areas.html">Practice Areas</a></li>
+                    <li><a href="team.html">Our Team</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            
+            <!-- === FIX: START === -->
+            <!-- 1. This is the Hamburger Toggle Button (was missing) -->
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <!-- === FIX: END === -->
+            
+        </div>
+        
+        <!-- === FIX: START === -->
+        <!-- 2. This is the Mobile Navigation Menu (was missing) -->
+        <!-- It's hidden by default with CSS and shown with JavaScript -->
+        <nav class="nav-mobile">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="practice-areas.html">Practice Areas</a></li>
+                <li><a href="team.html">Our Team</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <!-- === FIX: END === -->
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Trusted Legal Counsel in Benin City</h1>
+                <p class="hero-subtitle">Edo Legal Chambers provides expert representation with integrity and dedication. Your case is our priority.</p>
+                <a href="contact.html" class="btn btn-primary">Book a Consultation</a>
+            </div>
+        </section>
+
+        <!-- About Preview Section -->
+        <section class="section-home-about">
+            <div class="container grid-2">
+                <div class="section-text">
+                    <h2>Your Advocates for Justice</h2>
+                    <p>Located in the heart of Benin City, Edo Legal Chambers is a full-service law firm committed to delivering exceptional legal solutions. We combine deep local knowledge with a modern, client-focused approach to navigate complex legal challenges.</p>
+                    <p>Our foundation is built on trust, professionalism, and an unwavering commitment to achieving the best possible outcomes for our clients.</p>
+                    <a href="about.html" class="btn btn-secondary">Learn More About Us</a>
+                </div>
+                <div class="section-img">
+                    <!-- Placeholder image -->
+                    <img src="https://placehold.co/600x400/0d254c/f8f9fa?text=Edo+Legal+Chambers" alt="Edo Legal Chambers office building">
+                </div>
+            </div>
+        </section>
+
+        <!-- Practice Areas Preview Section -->
+        <section class="section-home-practice bg-light">
+            <div class="container">
+                <h2 class="text-center">Our Practice Areas</h2>
+                <p class="text-center subtitle">We offer comprehensive expertise across a wide range of legal fields.</p>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Corporate & Commercial Law</h4>
+                        <p>From business formation to complex contract negotiations, we are your partners in commerce.</p>
+                        <a href="practice-areas.html" class="card-link">Learn More</a>
+                    </div>
+                    <div class="card">
+                        <h4>Real Estate & Property</h4>
+                        <p>Guiding you through all aspects of property transactions, development, and C of O processing.</p>
+                        <a href="practice-areas.html" class="card-link">Learn More</a>
+                    </div>
+                    <div class="card">
+                        <h4>Litigation & Dispute Resolution</h4>
+                        <p>Tenacious, strategic representation in court and at the negotiation table.</p>
+                        <a href="practice-areas.html" class="card-link">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="cta">
+            <div class="container text-center">
+                <h2>Have a Legal Question?</h2>
+                <p>Don't wait. Protect your rights and get the expert advice you need today.</p>
+                <a href="contact.html" class="btn btn-primary">Contact Us Now</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>EDO LEGAL CHAMBERS</h4>
+                    <p>Providing premier legal services in Benin City, Edo State. Our commitment is to our clients.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="practice-areas.html">Practice Areas</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <address>
+                        123 Sapele Road,<br>
+                        Benin City, Edo State, Nigeria<br>
+                        <a href="tel:+2348012345678">+234 801 234 5678</a><br>
+                        <a href="mailto:info@edolegal.com">info@edolegal.com</a>
+                    </address>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2025</span> Edo Legal Chambers. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- This script file is required for the mobile menu to work -->
+    <script src="script.js"></script>
+</body>
+</html>
+

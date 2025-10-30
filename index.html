@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Israel Okwudili | Copywriter</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet" >
+    
+    <style>
+        /* Apply the font globally and set a nice background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Tailwind gray-100 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Centering Container -->
+    <div class="min-h-screen flex items-center justify-center p-4">
+        
+        <!-- Portfolio Card -->
+        <div class="bg-white p-8 py-10 rounded-xl shadow-lg max-w-sm w-full text-center">
+            
+            <!-- Profile Image -->
+            <img 
+                src="https://images.unsplash.com/photo-1557862921-3e160c9bb493?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                alt="Israel Okwudili"
+                onerror="this.src='https://placehold.co/100x100/60A5FA/FFFFFF?text=IO'; this.onerror=null;"
+                class="w-24 h-24 rounded-full mx-auto mb-4 shadow-md ring-4 ring-white"
+            >
+            
+            <!-- Name -->
+            <h1 class="text-3xl font-bold text-gray-900">
+                Israel Okwudili
+            </h1>
+            
+            <!-- Title -->
+            <p class="text-blue-600 font-medium text-lg mt-1">
+                Professional Copywriter
+            </p>
+            
+            <!-- Short Bio -->
+            <p class="text-gray-600 mt-4 text-sm leading-relaxed">
+                I craft compelling copy and content that engages audiences, builds brands, and drives results.
+            </p>
+            
+            <!-- Links Section -->
+            <div class="mt-6 flex flex-col space-y-3">
+                <a 
+                    href="mailto:hello@israelokwudili.com" 
+                    class="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium shadow-lg hover:bg-blue-700 transition duration-300 transform hover:-translate-y-0.5"
+                >
+                    Get in Touch (Email)
+                </a>
+                <a 
+                    href="#" 
+                    class="bg-gray-100 text-gray-800 px-6 py-3 rounded-lg font-medium shadow-sm hover:bg-gray-200 transition duration-300 border border-gray-200"
+                >
+                    View My Portfolio (Link)
+                </a>
+            </div>
+            
+            <!-- Footer -->
+            <div class="mt-8">
+                <p class="text-xs text-gray-400">
+                    &copy; <span id="current-year">2025</span> Israel Okwudili. All rights reserved.
+                </p>
+            </div>
+            
+        </div> <!-- End Card -->
+        
+    </div> <!-- End Centering Container -->
+    
+    <script>
+        // Set the current year in the footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
+
